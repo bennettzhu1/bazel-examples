@@ -3,13 +3,13 @@ load("@rules_helm//helm:defs.bzl", "helm_chart", "helm_template")
 # kind delete clusters --all
 # bazel run //:load-image
 # kind create cluster
-# bazel run //helm-chart:chart.install
+# bazel run //examples/go-k8s/helm-chart:chart.install
 
-# //helm-chart:chart
-# //helm-chart:chart.install
-# //helm-chart:chart.push_images
-# //helm-chart:chart.uninstall
-# //helm-chart:chart.upgrade
+# //examples/go-k8s/helm-chart:chart
+# //examples/go-k8s/helm-chart:chart.install
+# //examples/go-k8s/helm-chart:chart.push_images
+# //examples/go-k8s/helm-chart:chart.uninstall
+# //examples/go-k8s/helm-chart:chart.upgrade
 helm_chart(
     name = "chart",
     chart = "Chart.yaml",
@@ -18,8 +18,8 @@ helm_chart(
     visibility = ["//visibility:public"],
 )
 
-# bazel build //helm-chart:rendered_chart
-# kubectl apply -f bazel-bin/helm-chart/rendered_chart.yaml
+# bazel build //examples/go-k8s/helm-chart:rendered_chart
+# kubectl apply -f bazel-bin/examples/go-k8s/helm-chart/rendered_chart.yaml
 helm_template(
     name = "rendered_chart",
     chart = ":chart",

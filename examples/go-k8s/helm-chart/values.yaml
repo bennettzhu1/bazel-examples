@@ -2,7 +2,7 @@
 replicaCount: 2
 
 image:
-  repository: "{{//app:image_index}}"
+  repository: "{{//examples/go-k8s/app:image_index}}"
   tag: ""
   pullPolicy: Always  # Pull from registry pushed by k8s_deploy
 

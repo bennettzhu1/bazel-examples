@@ -8,7 +8,7 @@ load("//:transition.bzl", "multi_arch")
 go_library(
     name = "app_lib",
     srcs = ["main.go"],
-    importpath = "github.com/bennettzhu/k8s-basics/app",
+    importpath = "github.com/bennettzhu/bazel-examples/examples/go-k8s/app",
     visibility = ["//visibility:private"],
 )
 
@@ -63,15 +63,15 @@ oci_load(
     visibility = ["//visibility:public"],
 )
 
-#   bazel run //app:deploy.apply
-#   bazel run //app:deploy.delete
+#   bazel run //examples/go-k8s/app:deploy.apply
+#   bazel run //examples/go-k8s/app:deploy.delete
 k8s_deploy(
     name = "deploy",
     cluster = "kind-kind",
     gitops = True,
-    image_registry = "localhost:5000/docker/dev/confluentinc",
+    image_registry = "localhost:5001",
     images = [":image_index"],
-    manifests = ["//helm-chart:rendered_chart"],
+    manifests = ["//examples/go-k8s/helm-chart:rendered_chart"],
     namespace = "default",
     visibility = ["//visibility:public"],
 )
@@ -94,6 +94,7 @@ go_test(
         "-setup",
         "$(location :hello_server_it.setup)",
     ],
+    tags = ["manual"],
     data = [":hello_server_it.setup"],
     rundir = ".",
     deps = ["@rules_gitops//client:go_default_library"],

@@ -1,7 +1,12 @@
 load("@bazel_gazelle//:def.bzl", "gazelle")
-load("@rules_oci//oci:defs.bzl", "oci_image", "oci_image_index", "oci_load")
-load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
 
+# Gazelle configuration for the entire workspace
+gazelle(
+    name = "gazelle",
+    external = "external",
+)
+
+# Platform configurations for multi-arch builds
 config_setting(
     name = "host_x86_64",
     constraint_values = [
@@ -34,9 +39,4 @@ platform(
         "@platforms//cpu:arm64",
     ],
     visibility = ["//visibility:public"],
-)
-
-gazelle(
-    name = "gazelle",
-    external = "external",
 )
